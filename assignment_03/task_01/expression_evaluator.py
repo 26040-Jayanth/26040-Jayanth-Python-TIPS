@@ -16,8 +16,10 @@ def evaluate(stack: list[int], ch: str, num: int) -> None:
     Returns: None
 
     """
-    if ch in {"+", "-"}:
+    if ch == "+":
         stack.append(num)
+    elif ch == "-":
+        stack.append(-1 * num)
     elif (ch == "*"):
         stack[-1] *= num
     else:
@@ -40,17 +42,20 @@ def expression_evaluator(str_in: str) -> int:
     Raises:
         ValueError: If alphabets are passed instead of numbers, error raised
     """
-    if (i in "0123456789+-/*" for i in str_in):
+    if any(i not in "0123456789+-/*" for i in str_in):
         return None
     stack = []
     num = 0
-    for i, ch in enumerate(str_in):
+    prev_op = "+"
+    for ch in enumerate(str_in):
         if (ch.isnumeric()):
             num = num * 10 + int(ch)
-        if ch in "+-/*" or i == len(str_in) - 1:
-            evaluate(stack, ch, num)
+        if ch in "+-/*":
+            evaluate(stack, prev_op, num)
+            prev_op = ch
             num = 0
+    evaluate(stack, prev_op, num)
     return sum(stack)
 
 
-expression_evaluator("2+3*4-5")
+expression_evaluator("22+3*4-5")
