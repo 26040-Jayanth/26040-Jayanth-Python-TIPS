@@ -35,12 +35,14 @@ def assign_op(operation: str, path: str) -> None:
     operation = operation.lower()
     if operation == "create":
         create_entry(path)
-    if operation == "read":
+    elif operation == "read":
         read_entry(path)
-    if operation == "update":
+    elif operation == "update":
         update_entry(path)
-    if operation == "delete":
+    elif operation == "delete":
         delete_entry(path)
+    else:
+        print("Enter a valid operation")  # noqa: T201
 
 
 def create_entry(path: str) -> None:
