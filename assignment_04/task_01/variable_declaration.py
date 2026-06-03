@@ -15,5 +15,5 @@ def variable_declaration() -> None:
     powerConsumed = input_voltage * INPUT_CURRENT  # noqa: F841, N806
 
 
-if name == "__main__":  # noqa: F821
+if __name__ == "__main__":
     variable_declaration()

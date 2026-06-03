@@ -31,13 +31,13 @@ def swap(a: int, b: int) -> (int, int):
     return (a, b)
 
 
-if name == "__main__":  # noqa: F821
+if __name__ == "__main__":
     a = int(input("Enter the first number: "))
     b = int(input("Enter the second number: "))
     op = input("Do you need to use a 3rd variable for swap? (y/n): ")
     if (op.lower() == "y"):
-        swap_third(a, b)
+        print(swap_third(a, b))  # noqa: T201
     elif (op.lower() == "n"):
-        swap(a, b)
+        print(swap(a, b))  # noqa: T201
     else:
         print("Enter a valid option")  # noqa: T201
