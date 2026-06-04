@@ -1,3 +1,3 @@
-{"s.no": 1, "name": "Krisha", "id": 26050, "stack": "C, C++"}
-{"s.no": 2, "name": "Naru", "id": 26060, "stack": "Embedded C"}
-{"s.no": 3, "name": "Jayanth", "id": "26040", "stack": "LV"}
+{"name": "Krisha", "id": "26045", "stack": "C"}
+{"name": "Dharunika", "id": "26030", "stack": "LabVIEW"}
+{"name": "Yogesh", "id": "26080", "stack": "LabVIEW"}

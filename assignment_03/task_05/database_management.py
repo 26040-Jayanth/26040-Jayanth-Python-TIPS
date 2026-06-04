@@ -13,6 +13,14 @@ def fetch_datetime() -> str:
     return datetime.now().strftime("%Y-%m-%d %H:%M:%S")  # noqa: DTZ005
 
 
+def out_of_range_error() -> None:
+    """Handles IndexError.
+
+    To handle IndexErrors this function is called
+    """
+    print("Index is out of range. Enter a valid index!!")  # noqa: T201
+
+
 def handle_mode_error() -> None:
     """Called when the user chooses a different option other than Y/N.
 
@@ -56,21 +64,11 @@ def create_entry(path: str) -> None:
     name = input("Enter Employee_Name: ")
     id_no = input("Enter Employee_ID: ")
     stack = input("Enter tech stack: ")
-    data = {}
-    s_no = 0
-    with Path.open(path, "r") as file:
-        lines = file.readlines()
-    if (len(lines) == 0):
-        s_no = 1
-    else:
-        last_line = json.loads(lines[-1])
-        s_no = last_line["s.no"] + 1
-    data.update({
-        "s.no": s_no,
+    data = {
         "name": name,
         "id": id_no,
         "stack": stack,
-        })
+        }
     with Path.open(path, "a+") as file:
         file.write(json.dumps(data) + "\n")
     print(fetch_datetime(), " Creation successful")  # noqa: T201
@@ -84,18 +82,31 @@ def read_entry(path: str) -> None:
     Args:
         path (str): Path to open file in appropriate modes to operate
     """
-    file = Path.open(path, "r")
-    mode = input("Do you need to read data? (y/n): ")
-    file.seek(0)
-    lines = file.readlines()
+    with Path.open(path, "r") as file:
+        lines = file.readlines()
+    mode = input("Do you need to read all the data? (y/n): ")
     if mode == "y":
-        print(lines)  # noqa: T201
+        for i in lines:
+            data = json.loads(i)
+            print(data)  # noqa: T201
     elif mode == "n":
-        index = int(input("Enter the S.no to access: "))
-        print(lines[index - 1])  # noqa: T201
+        flag = 0
+        id_no = int(input("Enter the Employee ID: "))
+        for i in range(len(lines)):
+            data = json.loads(lines[i])
+            if (data["id"] == str(id_no)):
+                print(data)  # noqa: T201
+            else:
+                print("ID number not found!!!")  # noqa: T201
+                flag = 1
+                break
+        if (flag == 0):
+            print(fetch_datetime(), " Reading successful")  # noqa: T201
+        else:
+            print(fetch_datetime(), " Reading unsuccessful")  # noqa: T201
+
     else:
         handle_mode_error()
-    print(fetch_datetime(), " Reading successful")  # noqa: T201
 
 
 def update_entry(path: str) -> None:
@@ -108,22 +119,31 @@ def update_entry(path: str) -> None:
     """
     with Path.open(path, "r") as file:
         lines = file.readlines()
-    index = int(input("Enter the S.no to update: ")) - 1
-    data = json.loads(lines[index])
-    print("Enter all the values to be updated:")  # noqa: T201
-    name = input("Enter new name: ")
-    id_no = int(input("Enter new id: "))
-    stack = input("Enter the new tech stack: ")
-    data.update({
-        "s.no": index + 1,
-        "name": name,
-        "id": id_no,
-        "stack": stack,
-    })
-    lines[index] = json.dumps(data) + "\n"
+    id_no = int(input("Enter the id to update: "))
+    flag = 0
+    for i in range(len(lines)):
+        data = json.loads(lines[i])
+        if data["id"] == str(id_no):
+            print("Enter all the values to be updated:")  # noqa: T201
+            print(id_no)
+            name = input("Enter new name: ")
+            stack = input("Enter the new tech stack: ")
+            data.update({
+                "name": name,
+                "stack": stack,
+            })
+            lines[i] = json.dumps(data) + "\n"
+        else:
+            print(id_no)
+            print("ID number not found!!!")  # noqa: T201
+            flag = 1
+            break
     with Path.open(path, "w") as file:
         file.writelines(lines)
-    print(fetch_datetime(), " Updation successful")  # noqa: T201
+    if (flag == 0):
+        print(fetch_datetime(), " Updation successful")  # noqa: T201
+    else:
+        print(fetch_datetime(), " Updation unsuccessful")  # noqa: T201
 
 
 def delete_entry(path: str) -> None:
@@ -140,13 +160,24 @@ def delete_entry(path: str) -> None:
     if mode == "y":
         lines = []
     elif mode == "n":
-        index = int(input("Enter the S.no to delete: "))
-        lines.pop(index - 1)
+        id_no = int(input("Enter the Employee ID to delete: "))
+        flag = 0
+        for i in range(len(lines)):
+            data = json.loads(lines[i])
+            if (data["id"] == str(id_no)):
+                lines.pop(i - 1)
+            else:
+                print("ID number not found!!!")  # noqa: T201
+                flag = 1
+                break
     else:
         handle_mode_error()
     with Path.open(path, "w") as file:
         file.writelines(lines)
-    print(fetch_datetime(), " Deletion successful")  # noqa: T201
+    if (flag == 0):
+        print(fetch_datetime(), " Deletion successful")  # noqa: T201
+    else:
+        print(fetch_datetime(), " Deletion unsuccessful")  # noqa: T201
 
 
 def database_management(path: str) -> None:
@@ -162,4 +193,5 @@ def database_management(path: str) -> None:
         "Choose one from CRUD:\n1.CREATE\n2.READ\n3.UPDATE\n4.DELETE\n"), path)
 
 
-database_management(input("Enter a valid filepath: "))
+if __name__ == "__main__":
+    database_management(input("Enter a valid filepath: "))
