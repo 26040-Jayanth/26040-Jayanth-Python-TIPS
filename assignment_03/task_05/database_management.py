@@ -13,14 +13,6 @@ def fetch_datetime() -> str:
     return datetime.now().strftime("%Y-%m-%d %H:%M:%S")  # noqa: DTZ005
 
 
-def out_of_range_error() -> None:
-    """Handles IndexError.
-
-    To handle IndexErrors this function is called
-    """
-    print("Index is out of range. Enter a valid index!!")  # noqa: T201
-
-
 def handle_mode_error() -> None:
     """Called when the user chooses a different option other than Y/N.
 
@@ -119,13 +111,12 @@ def update_entry(path: str) -> None:
     """
     with Path.open(path, "r") as file:
         lines = file.readlines()
-    id_no = int(input("Enter the id to update: "))
+    id_no = input("Enter the id to update: ")
     flag = 0
     for i in range(len(lines)):
         data = json.loads(lines[i])
-        if data["id"] == str(id_no):
+        if data["id"] == id_no:
             print("Enter all the values to be updated:")  # noqa: T201
-            print(id_no)
             name = input("Enter new name: ")
             stack = input("Enter the new tech stack: ")
             data.update({
@@ -133,8 +124,8 @@ def update_entry(path: str) -> None:
                 "stack": stack,
             })
             lines[i] = json.dumps(data) + "\n"
-        else:
-            print(id_no)
+            break
+        else:  # noqa: RET508
             print("ID number not found!!!")  # noqa: T201
             flag = 1
             break
@@ -157,18 +148,15 @@ def delete_entry(path: str) -> None:
     mode = input("Do you need to delete all data? (y/n): ")
     with Path.open(path, "r") as file:
         lines = file.readlines()
+    flag = 0
     if mode == "y":
         lines = []
     elif mode == "n":
         id_no = int(input("Enter the Employee ID to delete: "))
-        flag = 0
         for i in range(len(lines)):
             data = json.loads(lines[i])
             if (data["id"] == str(id_no)):
-                lines.pop(i - 1)
-            else:
-                print("ID number not found!!!")  # noqa: T201
-                flag = 1
+                lines.pop(i)
                 break
     else:
         handle_mode_error()
