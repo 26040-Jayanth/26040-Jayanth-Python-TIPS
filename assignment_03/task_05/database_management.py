@@ -88,13 +88,11 @@ def read_entry(path: str) -> None:
             data = json.loads(lines[i])
             if (data["id"] == str(id_no)):
                 print(data)  # noqa: T201
-            else:
-                print("ID number not found!!!")  # noqa: T201
-                flag = 1
                 break
         if (flag == 0):
             print(fetch_datetime(), " Reading successful")  # noqa: T201
         else:
+            print("Invalid Employee ID")  # noqa: T201
             print(fetch_datetime(), " Reading unsuccessful")  # noqa: T201
 
     else:
