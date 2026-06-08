@@ -19,7 +19,7 @@ def validate_user_age(age: int) -> bool:
     Returns: bool
     """
     if (age <= 0):
-        msg = "Entered age is invalid! Try again!"
+        msg = "Entered age is invalid and less than zero! Try again!"
         raise InvalidAgeExceptionError(msg)
     return age >= 13  # noqa: PLR2004
 
