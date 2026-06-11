@@ -10,7 +10,7 @@
         "*": false
     },
     "github.copilot.nextEditSuggestions.enabled": false,
-    "workbench.colorTheme": "Default Dark Modern",
+    "workbench.colorTheme": "Dark Modern",
 
     "editor.inlineSuggest.enabled": true,
     "editor.codeActionsOnSave": {

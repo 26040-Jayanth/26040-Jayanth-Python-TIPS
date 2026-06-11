@@ -3,8 +3,10 @@
 import os
 
 from TechFellowTools import data_tools, math_tools, string_tools
+from TechFellowTools.math_tools import add_func
 
 if __name__ == "__main__":
+    print(add_func(4, 5))
     print(math_tools.add_func(1, 2))  # noqa: T201
     data = ["hello.log", "hi.txt", "jio.txt", "kl.ini"]
     print(string_tools.filter_txtfiles(data))  # noqa: T201
